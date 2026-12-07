@@ -40,6 +40,8 @@ graficos/                   6 gráficos PNG
 docs/                       informe (PDF) y presentación
 ```
 
+Para la presentación hay un guion paso a paso de la demo en [docs/DEMO.md](docs/DEMO.md).
+
 ## Cómo reproducir
 
 Requisitos: Docker con Compose, Python 3.12, Java 17 (`sudo apt install openjdk-17-jre-headless`), unos 4 GB libres en disco y 8 GB de RAM.
