@@ -1,0 +1,89 @@
+
+== 1. Encender PostgreSQL 18
+ Network autos_cssj_default Creating 
+ Volume autos_cssj_pgdata Creating 
+ Volume autos_cssj_pgdata Created 
+ Network autos_cssj_default Created 
+ Container autos_cssj-postgres-1 Creating 
+ Container autos_cssj-postgres-1 Created 
+ Container autos_cssj-postgres-1 Starting 
+ Container autos_cssj-postgres-1 Started 
+
+== 2. Bronze: tabla cruda y COPY del CSV completo
+NOTICE:  table "vehiculos_raw" does not exist, skipping
+COPY 426880
+
+real	1m14.948s
+user	0m0.288s
+sys	0m0.781s
+
+== 3. Silver: limpieza (reglas R1 a R5), tipado, VIN y línea de modelo
+CREATE SCHEMA
+DROP TABLE
+NOTICE:  table "rechazos" does not exist, skipping
+NOTICE:  table "publicaciones" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+INSERT 0 43783
+SELECT 383097
+ALTER TABLE
+ANALYZE
+                      motivo                       | filas 
+---------------------------------------------------+-------
+ R1 fila vacía (sin fecha, año, marca ni modelo)   |    68
+ R2 sin año del vehículo                           |  1137
+ R3 precio menor a 500 USD (0, 1, "llamar", cuota) | 42062
+ R4 precio mayor a 250,000 USD (valor de relleno)  |    95
+ R5 odómetro mayor a 1,000,000 millas              |   421
+(5 rows)
+
+
+real	0m20.610s
+user	0m0.073s
+sys	0m0.031s
+
+== 4. Gold: modelo estrella (5 dimensiones y la fact)
+NOTICE:  table "fact_publicacion" does not exist, skipping
+NOTICE:  table "dim_fecha" does not exist, skipping
+NOTICE:  table "dim_ubicacion" does not exist, skipping
+NOTICE:  table "dim_vehiculo" does not exist, skipping
+NOTICE:  table "dim_especificacion" does not exist, skipping
+NOTICE:  table "dim_condicion" does not exist, skipping
+NOTICE:  table "fact_publicacion" does not exist, skipping
+INSERT 0 32
+INSERT 0 426
+INSERT 0 19610
+INSERT 0 15694
+INSERT 0 45
+INSERT 0 383097
+ANALYZE
+
+real	1m25.876s
+user	0m0.070s
+sys	0m0.040s
+
+== 5. Hito 2: vista materializada de C1 y fact particionada por estado
+NOTICE:  materialized view "mv_precio_tipo_marca" does not exist, skipping
+NOTICE:  table "fact_publicacion_estado" does not exist, skipping
+
+== 6. Verificación de conteos
+  capa  |       tabla        | filas  
+--------+--------------------+--------
+ bronze | vehiculos_raw      | 426880
+ silver | publicaciones      | 383097
+ silver | rechazos           |  43783
+ gold   | dim_fecha          |     32
+ gold   | dim_ubicacion      |    426
+ gold   | dim_vehiculo       |  19610
+ gold   | dim_especificacion |  15694
+ gold   | dim_condicion      |     45
+ gold   | fact_publicacion   | 383097
+(9 rows)
+
+ filas_vista | filas_particionada 
+-------------+--------------------
+         352 |             383097
+(1 row)
+
+
+Listo. Esperado: bronze 426,880 · silver 383,097 · rechazos 43,783 · fact 383,097 · vista 352 · particionada 383,097

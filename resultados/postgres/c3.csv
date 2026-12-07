@@ -1,0 +1,11 @@
+modelo,extremo,estado,anuncios,precio_prom,prom_nacional,dif_pct
+chevrolet silverado,más barato,MN,113,28645,35492,-19.3
+chevrolet silverado,más caro,AZ,144,43760,35492,23.3
+ford f150,más barato,TN,109,28985,33599,-13.7
+ford f150,más caro,NE,23,40950,33599,21.9
+gmc sierra,más barato,SD,21,29001,39588,-26.7
+gmc sierra,más caro,WA,140,48600,39588,22.8
+jeep wrangler,más barato,LA,37,28617,33517,-14.6
+jeep wrangler,más caro,OR,74,37471,33517,11.8
+ram 1500,más barato,TN,102,26701,31160,-14.3
+ram 1500,más caro,MT,243,36454,31160,17.0

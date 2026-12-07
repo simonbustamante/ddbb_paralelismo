@@ -1,0 +1,22 @@
+tipo,conviene,estado,nombre_estado,anuncios,estados_comparados,precio_mediano,mediana_nacional,dif_pct
+convertible,comprar,OH,Ohio,52,7,26990,29892,-9.7
+convertible,vender,KS,Kansas,64,7,38619,29892,29.2
+coupe,comprar,KY,Kentucky,65,35,23995,29728,-19.3
+coupe,vender,MT,Montana,53,35,40998,29728,37.9
+hatchback,comprar,AR,Arkansas,104,34,14675,16990,-13.6
+hatchback,vender,DC,District of Columbia,51,34,18990,16990,11.8
+pickup,comprar,LA,Louisiana,123,44,29990,32995,-9.1
+pickup,comprar,MN,Minnesota,244,44,29990,32995,-9.1
+pickup,comprar,TN,Tennessee,463,44,29990,32995,-9.1
+pickup,vender,OR,Oregon,341,44,42997,32995,30.3
+sedan,comprar,IA,Iowa,402,47,12995,18546,-29.9
+sedan,vender,WV,West Virginia,53,47,24590,18546,32.6
+suv,comprar,IA,Iowa,521,47,18995,23910,-20.6
+suv,comprar,NH,New Hampshire,160,47,18995,23910,-20.6
+suv,vender,HI,Hawaii,240,47,29995,23910,25.4
+truck,comprar,KY,Kentucky,110,37,29986,36900,-18.7
+truck,vender,WA,Washington,1352,37,41999,36900,13.8
+van,comprar,WI,Wisconsin,110,15,19876,21900,-9.2
+van,vender,OR,Oregon,71,15,28990,21900,32.4
+wagon,comprar,NC,North Carolina,66,21,16990,18590,-8.6
+wagon,vender,CT,Connecticut,56,21,20990,18590,12.9

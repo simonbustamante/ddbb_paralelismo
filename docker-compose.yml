@@ -1,0 +1,16 @@
+# PostgreSQL 18 para el proyecto autos_cssj (CSSJ Data Group)
+# Encender: docker compose up -d   ·   Apagar sin perder datos: docker compose stop
+# (docker compose down -v borra el volumen con la base)
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: estudiante
+      POSTGRES_PASSWORD: uip2026
+      POSTGRES_DB: autos_cssj
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+volumes:
+  pgdata:

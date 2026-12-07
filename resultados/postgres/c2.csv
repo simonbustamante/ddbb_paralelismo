@@ -1,0 +1,22 @@
+condicion,millaje,anuncios,precio_mediano
+excellent,1. 0-49k,15239,22980
+excellent,2. 50-99k,27254,14500
+excellent,3. 100-149k,30193,9900
+excellent,4. 150k o más,18697,7400
+excellent,subtotal,91383,11995
+fair,1. 0-49k,440,4000
+fair,2. 50-99k,714,4000
+fair,3. 100-149k,1522,3000
+fair,4. 150k o más,3884,2500
+fair,subtotal,6560,2800
+good,1. 0-49k,58081,29990
+good,2. 50-99k,22326,17990
+good,3. 100-149k,17160,7749
+good,4. 150k o más,20691,5200
+good,subtotal,118258,20990
+like new,1. 0-49k,6981,25000
+like new,2. 50-99k,5488,14500
+like new,3. 100-149k,4748,9300
+like new,4. 150k o más,2381,6995
+like new,subtotal,19598,14995
+TOTAL,subtotal,235799,15500

@@ -1,0 +1,11 @@
+# Datos: el CSV pesa 1.45 GB (GitHub acepta hasta 100 MB por archivo); ver data/README.md
+data/*
+!data/README.md
+# Salidas intermedias de Spark y DuckDB
+spark-warehouse/
+metastore_db/
+derby.log
+# Python y Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
