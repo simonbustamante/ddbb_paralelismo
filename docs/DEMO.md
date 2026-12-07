@@ -1,6 +1,6 @@
 # Guion de la demo
 
-La presentación es la demo: cada paso tiene una diapositiva con la explicación de alto nivel y un recuadro oscuro con **lo que hay que ejecutar en ese momento**, más un recuadro verde con **lo que debe verse**. Este guion sigue el mismo orden, diapositiva por diapositiva.
+La presentación es la demo: las diapositivas explican el alto nivel y, en cada paso, una barra **"▶ Ahora en …"** indica a qué herramienta pasar (terminal, DBeaver o VS Code), qué ejecutar y qué debe verse. Este guion sigue el mismo orden, diapositiva por diapositiva.
 
 Todo está en la carpeta `PROYECTO FINAL`:
 
@@ -48,34 +48,39 @@ PROYECTO FINAL/
 
 ## Durante la presentación
 
-| # | Diapositiva | Quién | Tiempo | Qué ejecutar | Qué debe verse |
-|---|---|---|---|---|---|
-| 1 | Portada | Simón | 0:20 | | |
-| 2 | Recorrido | Simón | 0:50 | | Los 10 pasos y la carpeta del proyecto |
-| 3 | **Paso 1** · Levantar el contenedor | Simón | 0:40 | Terminal:<br>`cd autos_cssj`<br>`docker compose up -d`<br>`docker compose ps` | `autos_cssj-postgres-1 running`<br>`0.0.0.0:5432->5432/tcp` |
-| 4 | **Paso 2** · Cargar las tres capas | Simón | 0:40 | Terminal:<br>`FORZAR=1 ./scripts/cargar_postgres.sh`<br>(se deja corriendo, unos 3 minutos) | `== 2. Bronze`… y, al final, los conteos y `Listo.` |
-| 5 | Mientras carga · La pregunta y los datos | Simón | 1:00 | | |
-| 6 | **Paso 3** · Conectar DBeaver | Celina | 0:30 | DBeaver: conectar `autos_cssj` y mostrar `sql/demo_dbeaver.sql` | Conexión activa; esquemas bronze, silver y gold |
-| 7 | Mientras carga · Qué hace cada capa | Celina | 1:10 | | |
-| 8 | Mientras carga · Modelo estrella | Celina | 0:50 | (opcional) DBeaver: gold → clic derecho → View Diagram | El diagrama de la fact y sus 5 dimensiones |
-| 9 | **Paso 4** · Verificar la carga | Celina | 0:50 | Esperar `Listo.` en la terminal. DBeaver: **bloques 1 y 2** (Ctrl+Enter) | 426,880 · 383,097 · 43,783 · 383,097; R3 con 42,062 |
-| 10 | **Paso 5** · Consultas C1 a C6 | José | 1:00 | DBeaver: **bloque 3** (C6) | 21 filas; sedán comprar IA 12,995, vender WV 24,590 |
-| 11 | **Paso 6** · Optimización | José | 1:10 | DBeaver: **bloques 4 y 5** (C1 antes y después) | Antes: `Sort Method: external merge Disk: 7776kB`, unos 600 ms. Después: `Seq Scan on mv_precio_tipo_marca`, menos de 1 ms |
-| 12 | **Paso 7** · Partición por estado | José | 1:00 | DBeaver: **bloques 6 y 7** (Texas) | Particionada: solo `fact_publicacion_estado_tx`, `Buffers: shared hit=217`, unos 5 ms. Original: unos 45 ms |
-| 13 | Paso 7 · Réplicas y caída de un nodo | José | 1:00 | | (captura del Lab 3 en la diapositiva) |
-| 14 | **Paso 8** · PySpark | Edgar | 0:50 | VS Code: en la primera celda de código de la sección 4, **Execute Cell and Below** (en Jupyter: Run → Run Selected Cell and All Below) (unos 2 minutos; incluye los gráficos de la sección 5) | `Filas: 426,880`; tabla de 14 cifras con `igual = True`; `filas distintas: 0` |
-| 15 | Paso 8 · Plan de C6 | Edgar | 0:40 | Notebook: salida de la celda 4.4 | `BroadcastHashJoin`, `Exchange`, `AQEShuffleRead`, `Window` |
-| 16 | **Paso 9** · DuckDB | Edgar | 0:30 | Notebook: última tabla de la celda 4.5 | Tiempos de Spark y DuckDB por etapa |
-| 17 | **Paso 10** · Qué mueve el precio | Edgar | 0:40 | Notebook: sección 5, G1 y G2 | |
-| 18 | Paso 10 · Dónde comprar y vender | Edgar | 0:40 | Notebook: sección 5, G3 | |
-| 19 | Recomendaciones | Edgar | 0:40 | | |
-| 20 | Preguntas | todos | 5:00 | | |
+La presentación es el guion. Cada integrante presenta **un solo bloque seguido** que empieza con la portada de su parte y termina con el aviso **"Siguiente: …"**. Las diapositivas muestran el alto nivel; cuando aparece la barra oscura **"▶ Ahora en …"**, se pasa a esa herramienta, se ejecuta lo indicado y se vuelve a la presentación. Las notas del orador de cada diapositiva dicen qué decir (DECIR), qué hacer (HACER) y cómo seguir (LUEGO).
 
-Total sin preguntas: 15:00. Cada integrante presenta un solo bloque seguido, sin volver: **Simón** (diapositivas 1 a 5: 3:30) → **Celina** (6 a 9: 3:20) → **José** (10 a 13: 4:10) → **Edgar** (14 a 19: 4:00).
+| # | Diapositiva | Quién | Tiempo | ▶ Ahora en | Qué ejecutar | Qué debe verse |
+|---|---|---|---|---|---|---|
+| 1 | Portada | Simón | 0:20 | | | |
+| 2 | Construimos el proyecto en vivo, en 4 partes | Simón | 0:50 | | | |
+| 3 | Paso 1 · Levantar el contenedor | Simón | 0:40 | Terminal | `cd autos_cssj` · `docker compose up -d` · `docker compose ps` | `autos_cssj-postgres-1 running`, `0.0.0.0:5432->5432/tcp` |
+| 4 | Paso 2 · Cargar las tres capas | Simón | 0:40 | Terminal | `FORZAR=1 ./scripts/cargar_postgres.sh` (dejarlo corriendo, unos 3 min) | `== 2. Bronze` … al final, conteos y `Listo.` |
+| 5 | Mientras carga · La pregunta y los datos | Simón | 1:00 | | | → **Siguiente: Celina** |
+| 6 | Parte 2 · Celina | Celina | 0:10 | | | |
+| 7 | Paso 3 · Conectar DBeaver | Celina | 0:30 | DBeaver | conectar `autos_cssj` · File → Open File → `sql/demo_dbeaver.sql` | esquemas bronze, silver y gold |
+| 8 | Mientras carga · Qué hace cada capa | Celina | 1:00 | | | |
+| 9 | Mientras carga · Modelo estrella | Celina | 0:50 | DBeaver (opcional) | gold → clic derecho → View Diagram | la fact y sus 5 dimensiones |
+| 10 | Paso 4 · Verificar la carga | Celina | 0:50 | DBeaver | esperar `Listo.` en la terminal · **bloques 1 y 2** (Ctrl+Enter) | 426,880 · 383,097 · 43,783 · 383,097; R3 con 42,062 → **Siguiente: José** |
+| 11 | Parte 3 · José | José | 0:10 | | | |
+| 12 | Paso 5 · Consultas C1 a C6 | José | 1:00 | DBeaver | **bloque 3** (C6) | 21 filas; sedán: comprar IA 12,995, vender WV 24,590 |
+| 13 | Paso 6 · Optimización | José | 1:10 | DBeaver | **bloques 4 y 5** (C1 antes y después) | `Sort Method: external merge Disk: 7776kB`, unos 600 ms → `Seq Scan on mv_precio_tipo_marca`, menos de 1 ms |
+| 14 | Paso 7 · Partición por estado | José | 1:00 | DBeaver | **bloques 6 y 7** (Texas) | solo `fact_publicacion_estado_tx`, `Buffers: shared hit=217`, unos 5 ms; original unos 45 ms |
+| 15 | Paso 7 · Réplicas y caída de un nodo | José | 0:40 | | | → **Siguiente: Edgar** |
+| 16 | Parte 4 · Edgar | Edgar | 0:10 | | | |
+| 17 | Paso 8 · PySpark | Edgar | 0:50 | VS Code | sección 4 → primera celda de código → **Execute Cell and Below** (unos 2 min; incluye la sección 5). En Jupyter: Run → Run Selected Cell and All Below | `Filas: 426,880`; 14 cifras con `igual = True`; `filas distintas: 0` |
+| 18 | Paso 8 · Plan de C6 | Edgar | 0:40 | VS Code | salida de la celda 4.4 | `BroadcastHashJoin`, `Exchange`, `AQEShuffleRead`, `Window` |
+| 19 | Paso 9 · DuckDB | Edgar | 0:30 | VS Code | última tabla de la celda 4.5 | DuckDB más rápido en todas las etapas |
+| 20 | Paso 10 · Qué mueve el precio | Edgar | 0:40 | VS Code | sección 5: G1 y G2 (también en `graficos/`) | "good" 29,990 → 5,200 USD; Mazda 11.5 % por año, Ram 5.9 % |
+| 21 | Paso 10 · Dónde comprar y vender | Edgar | 0:40 | VS Code | sección 5: G3 y G4 | estado más barato y más caro de cada tipo |
+| 22 | Recomendaciones | Edgar | 0:40 | | | |
+| 23 | Preguntas | todos | 5:00 | | | |
 
-**Si la carga del paso 2 no terminó al llegar al paso 4:** seguir con la diapositiva y ejecutar los bloques cuando la terminal diga `Listo.` (la carga tarda unos 3 minutos y entre el paso 2 y el 4 hay unos 3:30 de diapositivas).
+Total sin preguntas: 15:00 · **Simón** 1 a 5 (3:30) → **Celina** 6 a 10 (3:20) → **José** 11 a 15 (4:00) → **Edgar** 16 a 22 (4:10).
 
-**Si Spark tarda en el paso 8:** las salidas del ensayo quedaron guardadas; mostrar esas mientras termina.
+**Si la carga del paso 2 no terminó al llegar al paso 4:** seguir hablando y ejecutar los bloques cuando la terminal diga `Listo.` (entre el paso 2 y el 4 hay unos 3:30 de diapositivas y la carga tarda unos 3 minutos).
+
+**Mientras Spark corre en el paso 8:** las celdas que todavía no se ejecutaron conservan las salidas del ensayo, así que el plan (4.4) y los tiempos (4.5) se pueden mostrar aunque Spark no haya llegado ahí.
 
 ## Plan B
 
