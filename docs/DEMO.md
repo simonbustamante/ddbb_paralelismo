@@ -15,7 +15,7 @@ Rutas usadas:
 
 ```bash
 REPO="/home/sabb/Documents/MASTER_UIP_DATOS/SISTEMAS_GESTION_BD/SEMANA4/PROYECTO FINAL/autos_cssj"
-VENV="/home/sabb/Documents/MASTER_UIP_DATOS/SISTEMAS_GESTION_BD/SEMANA4/.venv"
+VENV="$HOME/.venvs/autos_cssj"
 ```
 
 ---
@@ -26,7 +26,7 @@ VENV="/home/sabb/Documents/MASTER_UIP_DATOS/SISTEMAS_GESTION_BD/SEMANA4/.venv"
 
 ```bash
 cd "$REPO"
-docker compose up -d                       # PostgreSQL 18 en el puerto 5433
+docker compose up -d                       # PostgreSQL 18 en el puerto 5432
 source "$VENV/bin/activate"
 cd notebooks
 jupyter nbconvert --to notebook --execute --inplace proyecto_completo.ipynb   # 3 a 6 minutos
@@ -44,7 +44,7 @@ docker compose stop                        # apaga sin borrar datos
 ### P3. Abrir las herramientas
 
 1. **Una terminal** en la carpeta del repositorio (`cd "$REPO"`), con letra grande (Ctrl + `+`).
-2. **DBeaver** con una conexión PostgreSQL: host `localhost`, puerto `5433`, base `autos_cssj`, usuario `estudiante`, contraseña `uip2026`. Abrir el archivo `sql/demo_dbeaver.sql` (File → Open File) y asociarlo a esa conexión.
+2. **DBeaver** con una conexión PostgreSQL: host `localhost`, puerto `5432`, base `autos_cssj`, usuario `estudiante`, contraseña `uip2026`. Abrir el archivo `sql/demo_dbeaver.sql` (File → Open File) y asociarlo a esa conexión.
 3. **VS Code** con `notebooks/proyecto_completo.ipynb` abierto y el kernel **Python (autos_cssj)** (Select Kernel → Jupyter Kernel).
 4. **La presentación** y el informe (`docs/`), por si hay que volver a ellos.
 
@@ -59,7 +59,7 @@ docker compose up -d
 docker compose ps
 ```
 
-Qué mostrar: el contenedor `autos_cssj-postgres-1` en estado `Up`, con `0.0.0.0:5433->5432/tcp`.
+Qué mostrar: el contenedor `autos_cssj-postgres-1` en estado `Up`, con `0.0.0.0:5432->5432/tcp`.
 
 ```bash
 docker compose exec postgres pg_isready -U estudiante -d autos_cssj

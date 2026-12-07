@@ -16,7 +16,7 @@ Proyecto final de **Sistemas de Gestión de Base de Datos y Paralelismo de Datos
 ## Estructura
 
 ```
-docker-compose.yml          PostgreSQL 18 (puerto 5433)
+docker-compose.yml          PostgreSQL 18 (puerto 5432)
 requirements.txt            entorno de Python (PySpark, DuckDB, pandas, matplotlib, Jupyter)
 data/                       aquí va vehicles.csv (no se sube; ver data/README.md)
 scripts/cargar_postgres.sh  carga completa bronze -> silver -> gold en un paso
@@ -84,7 +84,7 @@ Enciende PostgreSQL 18 y ejecuta en orden los scripts de `sql/01_carga/`. Despu�
 | gold.mv_precio_tipo_marca | 352 |
 | gold.fact_publicacion_estado (51 particiones) | 383,097 |
 
-Conexión para DBeaver o psql: `localhost:5433`, base `autos_cssj`, usuario `estudiante`, contraseña `uip2026` (credenciales de laboratorio, solo para uso local). Para apagar sin perder datos: `docker compose stop`.
+Conexión para DBeaver o psql: `localhost:5432`, base `autos_cssj`, usuario `estudiante`, contraseña `uip2026` (credenciales de laboratorio, solo para uso local). Para apagar sin perder datos: `docker compose stop`.
 
 ## Resultados principales
 

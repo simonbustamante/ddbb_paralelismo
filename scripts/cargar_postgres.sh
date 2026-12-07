@@ -4,7 +4,7 @@
 # Carga completa en PostgreSQL: bronze -> silver -> gold, más la vista
 # materializada y la copia particionada del Hito 2.
 # Uso (desde la raíz del repositorio):  ./scripts/cargar_postgres.sh
-#   PG_PORT=5440 ./scripts/cargar_postgres.sh   para usar otro puerto (por defecto 5433)
+#   PG_PORT=5440 ./scripts/cargar_postgres.sh   para usar otro puerto (por defecto 5432)
 # Requiere: Docker con Compose y data/vehicles.csv (ver data/README.md).
 # =====================================================================
 set -euo pipefail

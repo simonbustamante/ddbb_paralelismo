@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Demo en DBeaver · proyecto final autos_cssj · CSSJ Data Group
--- Conexión: localhost:5433, base autos_cssj, usuario estudiante.
+-- Conexión: localhost:5432, base autos_cssj, usuario estudiante.
 -- Ejecutar cada bloque con Ctrl+Enter (cursor dentro del bloque), en este orden.
 -- Las sentencias son copias exactas de los scripts de sql/ (este archivo lo genera
 -- _herramientas_claude; si cambian los scripts, volver a generarlo).
