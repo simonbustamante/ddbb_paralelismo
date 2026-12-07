@@ -29,9 +29,9 @@ SELECT motivo, COUNT(*) AS filas FROM silver.rechazos GROUP BY motivo ORDER BY m
 WITH base AS (
   SELECT e.tipo, u.estado, f.precio
   FROM gold.fact_publicacion f
-  JOIN gold.dim_especificacion e USING (especificacion_key)
-  JOIN gold.dim_vehiculo v       USING (vehiculo_key)
-  JOIN gold.dim_ubicacion u      USING (ubicacion_key)
+  JOIN gold.dim_especificacion e ON e.especificacion_key = f.especificacion_key
+  JOIN gold.dim_vehiculo v       ON v.vehiculo_key = f.vehiculo_key
+  JOIN gold.dim_ubicacion u      ON u.ubicacion_key = f.ubicacion_key
   WHERE e.tipo NOT IN ('sin dato', 'other')
     AND v.anio_modelo BETWEEN 2015 AND 2018
 -- Paso 2 · nacional: mediana de precio de cada tipo en todo EE. UU. (la referencia).
@@ -56,7 +56,7 @@ WITH base AS (
          RANK() OVER (PARTITION BY p.tipo ORDER BY p.mediana DESC) AS puesto_caro,
          COUNT(*) OVER (PARTITION BY p.tipo)                        AS estados_comparados
   FROM por_estado p
-  JOIN nacional n USING (tipo)
+  JOIN nacional n ON n.tipo = p.tipo
 )
 SELECT tipo,
        CASE WHEN puesto_barato = 1 THEN 'comprar' ELSE 'vender' END AS conviene,
@@ -81,8 +81,8 @@ WITH precio_marca AS (
          COUNT(*)                                              AS anuncios,
          percentile_cont(0.5) WITHIN GROUP (ORDER BY f.precio) AS precio_mediano
   FROM gold.fact_publicacion f
-  JOIN gold.dim_especificacion e USING (especificacion_key)
-  JOIN gold.dim_vehiculo v       USING (vehiculo_key)
+  JOIN gold.dim_especificacion e ON e.especificacion_key = f.especificacion_key
+  JOIN gold.dim_vehiculo v       ON v.vehiculo_key = f.vehiculo_key
   WHERE e.tipo NOT IN ('sin dato', 'other') AND v.fabricante <> 'sin dato'
   GROUP BY e.tipo, v.fabricante
   HAVING COUNT(*) >= 300
@@ -110,15 +110,15 @@ FROM ranking
 WHERE puesto <= 3
 ORDER BY tipo, puesto;
 
--- 6 · Simón · Partición: Texas en la tabla particionada (solo fact_publicacion_estado_tx, Buffers 217)
+-- 6 · José · Partición: Texas en la tabla particionada (solo fact_publicacion_estado_tx, Buffers 217)
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT COUNT(*), round(AVG(precio), 0) AS precio_prom
 FROM gold.fact_publicacion_estado
 WHERE estado = 'TX';
 
--- 7 · Simón · La misma consulta sobre la fact original (lee toda la fact)
+-- 7 · José · La misma consulta sobre la fact original (lee toda la fact)
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT COUNT(*), round(AVG(f.precio), 0) AS precio_prom
 FROM gold.fact_publicacion f
-JOIN gold.dim_ubicacion u USING (ubicacion_key)
+JOIN gold.dim_ubicacion u ON u.ubicacion_key = f.ubicacion_key
 WHERE u.estado = 'TX';

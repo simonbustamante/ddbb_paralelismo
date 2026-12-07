@@ -20,7 +20,7 @@ EXPLAIN (ANALYZE, BUFFERS)
 WITH modelos_top AS (
   SELECT v.fabricante, v.linea_modelo
   FROM gold.fact_publicacion f
-  JOIN gold.dim_vehiculo v USING (vehiculo_key)
+  JOIN gold.dim_vehiculo v ON v.vehiculo_key = f.vehiculo_key
   GROUP BY v.fabricante, v.linea_modelo
   ORDER BY COUNT(*) DESC
   LIMIT 5
@@ -32,9 +32,9 @@ WITH modelos_top AS (
          COUNT(*)      AS anuncios,
          AVG(f.precio) AS precio_prom
   FROM gold.fact_publicacion f
-  JOIN gold.dim_vehiculo v  USING (vehiculo_key)
+  JOIN gold.dim_vehiculo v  ON v.vehiculo_key = f.vehiculo_key
   JOIN modelos_top t        ON t.fabricante = v.fabricante AND t.linea_modelo = v.linea_modelo
-  JOIN gold.dim_ubicacion u USING (ubicacion_key)
+  JOIN gold.dim_ubicacion u ON u.ubicacion_key = f.ubicacion_key
   WHERE v.anio_modelo BETWEEN 2015 AND 2018
   GROUP BY 1, 2
   HAVING COUNT(*) >= 20
@@ -65,7 +65,7 @@ EXPLAIN (ANALYZE, BUFFERS)
 WITH modelos_top AS (
   SELECT v.fabricante, v.linea_modelo
   FROM gold.fact_publicacion f
-  JOIN gold.dim_vehiculo v USING (vehiculo_key)
+  JOIN gold.dim_vehiculo v ON v.vehiculo_key = f.vehiculo_key
   GROUP BY v.fabricante, v.linea_modelo
   ORDER BY COUNT(*) DESC
   LIMIT 5
@@ -77,7 +77,7 @@ WITH modelos_top AS (
          COUNT(*)      AS anuncios,
          SUM(f.precio) AS suma_precio
   FROM gold.fact_publicacion f
-  JOIN gold.dim_vehiculo v  USING (vehiculo_key)
+  JOIN gold.dim_vehiculo v  ON v.vehiculo_key = f.vehiculo_key
   JOIN modelos_top t        ON t.fabricante = v.fabricante AND t.linea_modelo = v.linea_modelo
   WHERE v.anio_modelo BETWEEN 2015 AND 2018
   GROUP BY 1, 2
@@ -88,7 +88,7 @@ WITH modelos_top AS (
          SUM(p.anuncios)                      AS anuncios,
          SUM(p.suma_precio) / SUM(p.anuncios) AS precio_prom
   FROM por_ubicacion p
-  JOIN gold.dim_ubicacion u USING (ubicacion_key)
+  JOIN gold.dim_ubicacion u ON u.ubicacion_key = p.ubicacion_key
   GROUP BY 1, 2
   HAVING SUM(p.anuncios) >= 20
 -- Paso 4 · comparado: promedio nacional ponderado del modelo y puestos del estado
@@ -131,8 +131,8 @@ WITH precio_marca AS (
          COUNT(*)                                              AS anuncios,
          percentile_cont(0.5) WITHIN GROUP (ORDER BY f.precio) AS precio_mediano
   FROM gold.fact_publicacion f
-  JOIN gold.dim_especificacion e USING (especificacion_key)
-  JOIN gold.dim_vehiculo v       USING (vehiculo_key)
+  JOIN gold.dim_especificacion e ON e.especificacion_key = f.especificacion_key
+  JOIN gold.dim_vehiculo v       ON v.vehiculo_key = f.vehiculo_key
   WHERE e.tipo NOT IN ('sin dato', 'other') AND v.fabricante <> 'sin dato'
   GROUP BY e.tipo, v.fabricante
   HAVING COUNT(*) >= 300
@@ -155,8 +155,8 @@ SELECT e.tipo,
        COUNT(*)                                              AS anuncios,
        percentile_cont(0.5) WITHIN GROUP (ORDER BY f.precio) AS precio_mediano
 FROM gold.fact_publicacion f
-JOIN gold.dim_especificacion e USING (especificacion_key)
-JOIN gold.dim_vehiculo v       USING (vehiculo_key)
+JOIN gold.dim_especificacion e ON e.especificacion_key = f.especificacion_key
+JOIN gold.dim_vehiculo v       ON v.vehiculo_key = f.vehiculo_key
 WHERE e.tipo NOT IN ('sin dato', 'other') AND v.fabricante <> 'sin dato'
 GROUP BY e.tipo, v.fabricante;
 CREATE UNIQUE INDEX ux_mv_precio_tipo_marca ON gold.mv_precio_tipo_marca (tipo, fabricante);

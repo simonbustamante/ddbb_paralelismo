@@ -38,7 +38,7 @@ INSERT INTO gold.fact_publicacion_estado
 SELECT u.estado, f.publicacion_id, f.fecha_key, f.ubicacion_key, f.vehiculo_key,
        f.especificacion_key, f.condicion_key, f.precio, f.odometro, f.antiguedad_anios
 FROM gold.fact_publicacion f
-JOIN gold.dim_ubicacion u USING (ubicacion_key);
+JOIN gold.dim_ubicacion u ON u.ubicacion_key = f.ubicacion_key;
 ANALYZE gold.fact_publicacion_estado;
 
 -- 4) Evidencia: filas por partición (la más grande y la más chica)
@@ -60,7 +60,7 @@ WHERE estado = 'TX';
 EXPLAIN (ANALYZE)
 SELECT COUNT(*), round(AVG(f.precio), 0) AS precio_prom
 FROM gold.fact_publicacion f
-JOIN gold.dim_ubicacion u USING (ubicacion_key)
+JOIN gold.dim_ubicacion u ON u.ubicacion_key = f.ubicacion_key
 WHERE u.estado = 'TX';
 
 -- 6) Comparación: sin filtro por estado, lee las 51 particiones
