@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: uip2026
       POSTGRES_DB: autos_cssj
     ports:
-      - "${PG_PORT:-5432}:5432"
+      - "${PG_PORT:-5433}:5432"   # 5433 para no chocar con otro PostgreSQL local
     volumes:
       - pgdata:/var/lib/postgresql
 volumes:

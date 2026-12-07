@@ -16,7 +16,7 @@ Proyecto final de **Sistemas de Gestión de Base de Datos y Paralelismo de Datos
 ## Estructura
 
 ```
-docker-compose.yml          PostgreSQL 18
+docker-compose.yml          PostgreSQL 18 (puerto 5433)
 requirements.txt            entorno de Python (PySpark, DuckDB, pandas, matplotlib, Jupyter)
 data/                       aquí va vehicles.csv (no se sube; ver data/README.md)
 scripts/cargar_postgres.sh  carga completa bronze -> silver -> gold en un paso
@@ -32,8 +32,8 @@ sql/02_consultas/           Módulos 2 y 3
   03_particion_estado.sql     copia de la fact particionada por estado (PARTITION BY LIST)
 sql/03_evidencias_hito1/    conteos y evidencias de calidad del Hito 1
 notebooks/
-  01_spark_duckdb.ipynb       Módulo 4: PySpark sobre el CSV completo, plan de C6 y comparación con DuckDB
-  02_hallazgos_graficos.ipynb gráficos de los hallazgos
+  proyecto_completo.ipynb     todo el proyecto de principio a fin: carga, C1-C6, optimización,
+                              partición, PySpark, plan de C6, DuckDB y gráficos
 resultados/postgres/        resultados de C1 a C6 en PostgreSQL (referencia)
 resultados/spark/           resultados de Spark (iguales a PostgreSQL) y tiempos Spark vs DuckDB
 graficos/                   6 gráficos PNG
@@ -44,17 +44,34 @@ docs/                       informe (PDF) y presentación
 
 Requisitos: Docker con Compose, Python 3.12, Java 17 (`sudo apt install openjdk-17-jre-headless`), unos 4 GB libres en disco y 8 GB de RAM.
 
-### 1. Datos
+1. **Datos:** descargar el dataset y dejarlo en `data/vehicles.csv` ([data/README.md](data/README.md)).
+2. **Entorno de Python:**
+   ```bash
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+3. **Todo el proyecto en un notebook:** abrir `notebooks/proyecto_completo.ipynb` y ejecutar todas las celdas, o desde la terminal:
+   ```bash
+   cd notebooks
+   jupyter nbconvert --to notebook --execute --inplace proyecto_completo.ipynb
+   ```
+   El notebook enciende PostgreSQL 18 con `docker compose`, carga la base si está vacía y sigue las secciones del enunciado. Tarda unos 3 minutos con la base cargada y unos 6 si la carga desde cero. Para recrear la base aunque ya tenga datos: `RECARGAR=1 jupyter nbconvert ...` (o `RECARGAR = True` en la primera celda).
 
-Descargar el dataset y dejarlo en `data/vehicles.csv` (instrucciones en [data/README.md](data/README.md)).
+| Sección del notebook | Qué hace | Verificación |
+|---|---|---|
+| 1. Modelo y carga | `scripts/cargar_postgres.sh`: bronze → silver → gold, vista materializada y fact particionada | conteos de cada tabla y restricciones PK, FK y CHECK |
+| 2. Consultas | C1 a C6 desde `sql/02_consultas/01_consultas.sql` | resultados idénticos a `resultados/postgres/` |
+| 3. Optimización y partición | `EXPLAIN (ANALYZE, BUFFERS)` antes y después de C3 y C1 (mediana de 3); consulta de Texas con y sin partición | mismas filas antes y después |
+| 4. Spark y DuckDB | el CSV completo con PySpark: limpieza R1 a R5, joins, ventanas, plan de C6, comparación de tiempos con DuckDB | 14 cifras de silver y C6, C2, C4 iguales a PostgreSQL |
+| 5. Hallazgos | 6 gráficos en `graficos/` | |
 
-### 2. PostgreSQL: modelo y carga
+### Solo la base de datos
 
 ```bash
-./scripts/cargar_postgres.sh               # o PG_PORT=5433 ./scripts/cargar_postgres.sh si el 5432 está ocupado
+./scripts/cargar_postgres.sh
 ```
 
-El script enciende PostgreSQL 18 con `docker compose`, crea la base `autos_cssj` y ejecuta en orden los scripts de `sql/01_carga/`. Después crea la vista materializada y la fact particionada del Hito 2, y muestra los conteos. Si la base ya tiene datos, se detiene (para recrearla: `FORZAR=1 ./scripts/cargar_postgres.sh`). Resultado esperado:
+Enciende PostgreSQL 18 y ejecuta en orden los scripts de `sql/01_carga/`. Después crea la vista materializada y la fact particionada del Hito 2 y muestra los conteos. Si la base ya tiene datos, se detiene (para recrearla: `FORZAR=1 ./scripts/cargar_postgres.sh`). Resultado esperado:
 
 | Tabla | Filas |
 |---|---|
@@ -65,29 +82,7 @@ El script enciende PostgreSQL 18 con `docker compose`, crea la base `autos_cssj`
 | gold.mv_precio_tipo_marca | 352 |
 | gold.fact_publicacion_estado (51 particiones) | 383,097 |
 
-Conexión: `localhost:5432`, base `autos_cssj`, usuario `estudiante`, contraseña `uip2026` (credenciales de laboratorio, solo para uso local).
-
-### 3. Consultas y optimización
-
-Abrir `sql/02_consultas/01_consultas.sql` en DBeaver o psql y ejecutar cada consulta. `02_optimizacion.sql` tiene cada consulta en su versión antes y después con `EXPLAIN (ANALYZE, BUFFERS)`, y `03_particion_estado.sql` muestra el *partition pruning*. Ejemplo con psql:
-
-```bash
-docker compose exec -T postgres psql -U estudiante -d autos_cssj < sql/02_consultas/01_consultas.sql
-```
-
-### 4. PySpark, DuckDB y gráficos
-
-Los notebooks no necesitan PostgreSQL: leen `data/vehicles.csv` y comparan sus resultados con `resultados/postgres/`.
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cd notebooks
-jupyter nbconvert --to notebook --execute --inplace 01_spark_duckdb.ipynb       # unos 2 minutos
-jupyter nbconvert --to notebook --execute --inplace 02_hallazgos_graficos.ipynb
-```
-
-`01_spark_duckdb.ipynb` lee el CSV completo con Spark, lo limpia con las mismas reglas del Hito 1 y comprueba que Spark obtiene exactamente las mismas cifras que PostgreSQL (rechazos por regla, filas, VIN, sumas de precio y millaje). También calcula C6, C2 y C4 con joins, ventanas y `rollup`, verifica que coinciden fila por fila con PostgreSQL, interpreta el plan físico de C6 y repite todo en DuckDB midiendo tiempos.
+Conexión para DBeaver o psql: `localhost:5433`, base `autos_cssj`, usuario `estudiante`, contraseña `uip2026` (credenciales de laboratorio, solo para uso local). Para apagar sin perder datos: `docker compose stop`.
 
 ## Resultados principales
 
