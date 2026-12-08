@@ -8,6 +8,9 @@
 
 -- 1 · Celina · La carga: filas de cada capa (bronze -> silver -> gold)
 -- Evidencia de carga: SELECT COUNT(*) por tabla en las tres capas
+-- Paso único · Un COUNT(*) por tabla, unidos con UNION ALL en una sola tabla de
+--   resultados. La columna orden mantiene el orden bronze -> silver -> gold.
+--   Esperado: 426,880 · 383,097 · 43,783 · 32 · 426 · 19,610 · 15,694 · 45 · 383,097
 SELECT capa, tabla, filas FROM (
   SELECT 1 AS orden, 'bronze' AS capa, 'vehiculos_raw' AS tabla, COUNT(*) AS filas FROM bronze.vehiculos_raw
   UNION ALL SELECT 2, 'silver', 'publicaciones',      COUNT(*) FROM silver.publicaciones
@@ -21,6 +24,7 @@ SELECT capa, tabla, filas FROM (
 ) t ORDER BY orden;
 
 -- 2 · Celina · Rechazos por regla de calidad
+-- Paso único · Agrupa silver.rechazos por motivo: cuántas filas descartó cada regla.
 SELECT motivo, COUNT(*) AS filas FROM silver.rechazos GROUP BY motivo ORDER BY motivo;
 
 -- 3 · José · C6: en qué estados conviene comprar o vender cada tipo
@@ -111,6 +115,7 @@ WHERE puesto <= 3
 ORDER BY tipo, puesto;
 
 -- 6 · José · Partición: Texas en la tabla particionada (solo fact_publicacion_estado_tx, Buffers 217)
+--    En el plan aparece solo fact_publicacion_estado_tx.
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT COUNT(*), round(AVG(precio), 0) AS precio_prom
 FROM gold.fact_publicacion_estado

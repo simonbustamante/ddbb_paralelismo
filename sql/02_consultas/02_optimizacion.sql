@@ -3,6 +3,14 @@
 -- 02_optimizacion.sql: optimización de C3 y C1 (plan y tiempo antes y después)
 -- PostgreSQL 18 · DBeaver (conexión autos_cssj) · una instrucción a la vez con Ctrl+Enter
 -- Tiempos: Execution Time de EXPLAIN (ANALYZE, BUFFERS), mediana de 3 corridas
+--
+-- Estructura: para cada consulta, el problema que muestra el plan, la versión
+-- ANTES, el cambio y la versión DESPUÉS. EXPLAIN (ANALYZE, BUFFERS) ejecuta la
+-- consulta de verdad y muestra, por cada nodo del plan, las filas estimadas y
+-- reales, el tiempo y los bloques leídos (Buffers).
+--   C3: reescribir para agregar antes de unir dim_ubicacion.
+--   C1: precalcular la mediana en una vista materializada.
+-- Las líneas "-- → __NOMBRE__" marcan el final de cada versión (las usa el notebook).
 -- =====================================================================
 
 -- =====================================================================

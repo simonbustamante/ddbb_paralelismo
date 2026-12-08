@@ -3,6 +3,13 @@
 -- 03_particion_estado.sql: la fact particionada por estado (PARTITION BY LIST)
 -- Es una copia de gold.fact_publicacion; la tabla original no se modifica.
 -- PostgreSQL 18 · DBeaver (conexión autos_cssj)
+--
+-- Resumen del paso a paso:
+--   1  Crear la tabla padre, que no guarda filas: solo define columnas y la regla
+--      de partición LIST (estado).
+--   2  Crear una partición (tabla hija) por estado.
+--   3  Copiar la fact original; cada fila cae sola en la partición de su estado.
+--   4 a 6  Evidencias: filas por partición, partition pruning y lectura completa.
 -- =====================================================================
 
 -- 1) Tabla padre: misma fact + la columna estado, que es la clave de partición.
@@ -24,6 +31,9 @@ CREATE TABLE gold.fact_publicacion_estado (
 ) PARTITION BY LIST (estado);
 
 -- 2) Una partición por estado (51: los 50 estados y D. C.)
+--    El bloque DO recorre los estados de dim_ubicacion y crea, por ejemplo,
+--    fact_publicacion_estado_tx FOR VALUES IN ('TX'). format() arma el nombre
+--    de la tabla (%s) y el valor entre comillas (%L).
 DO $$
 DECLARE e TEXT;
 BEGIN
@@ -34,6 +44,8 @@ BEGIN
 END $$;
 
 -- 3) Carga desde la fact original
+--    La fact no tiene el estado: se obtiene uniendo dim_ubicacion. Al insertar
+--    en la tabla padre, PostgreSQL envía cada fila a la partición de su estado.
 INSERT INTO gold.fact_publicacion_estado
 SELECT u.estado, f.publicacion_id, f.fecha_key, f.ubicacion_key, f.vehiculo_key,
        f.especificacion_key, f.condicion_key, f.precio, f.odometro, f.antiguedad_anios
@@ -42,6 +54,8 @@ JOIN gold.dim_ubicacion u ON u.ubicacion_key = f.ubicacion_key;
 ANALYZE gold.fact_publicacion_estado;
 
 -- 4) Evidencia: filas por partición (la más grande y la más chica)
+--    pg_inherits lista las particiones de la tabla padre y tableoid indica en
+--    qué partición está cada fila.
 SELECT c.relname AS particion,
        pg_get_expr(c.relpartbound, c.oid) AS valores,
        (SELECT COUNT(*) FROM gold.fact_publicacion_estado p WHERE p.tableoid = c.oid) AS anuncios
@@ -51,6 +65,7 @@ WHERE i.inhparent = 'gold.fact_publicacion_estado'::regclass
 ORDER BY anuncios DESC;
 
 -- 5) Evidencia: una consulta de un estado lee solo su partición (partition pruning)
+--    En el plan aparece solo fact_publicacion_estado_tx.
 EXPLAIN (ANALYZE)
 SELECT COUNT(*), round(AVG(precio), 0) AS precio_prom
 FROM gold.fact_publicacion_estado
@@ -64,5 +79,6 @@ JOIN gold.dim_ubicacion u ON u.ubicacion_key = f.ubicacion_key
 WHERE u.estado = 'TX';
 
 -- 6) Comparación: sin filtro por estado, lee las 51 particiones
+--    Sin filtro no hay nada que descartar: el plan junta las 51 (Append).
 EXPLAIN
 SELECT COUNT(*) FROM gold.fact_publicacion_estado;

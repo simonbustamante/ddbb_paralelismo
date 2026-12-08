@@ -2,12 +2,25 @@
 -- Hito 1 · CSSJ Data Group · Capa GOLD · Dimensiones del modelo estrella
 -- Grano de cada dimensión indicado en el comentario. Ninguna FK de la fact
 -- queda en NULL: los valores faltantes se representan con 'sin dato'.
+--
+-- Resumen del paso a paso:
+--   Paso 0  Crear el esquema gold y borrar las tablas de una corrida anterior.
+--   Pasos 1 a 5  Crear las cinco dimensiones. Cada una tiene:
+--     · una clave sustituta (_key) que usa la fact como FK;
+--     · una restricción UNIQUE sobre la clave natural (los valores que la
+--       identifican), que evita duplicados y sirve para buscar la clave al cargar;
+--     · restricciones CHECK con los valores permitidos.
+--   Las tablas se llenan en 06_cargar_gold.sql.
 -- =====================================================================
+-- Paso 0 · Esquema gold. Primero se borra la fact, porque sus FK dependen de las
+--          dimensiones: PostgreSQL no deja borrar una tabla referenciada por otra.
 CREATE SCHEMA IF NOT EXISTS gold;
 DROP TABLE IF EXISTS gold.fact_publicacion;
 DROP TABLE IF EXISTS gold.dim_fecha, gold.dim_ubicacion, gold.dim_vehiculo,
                      gold.dim_especificacion, gold.dim_condicion;
 
+-- Paso 1 · dim_fecha. La clave no es SERIAL: es la fecha como número AAAAMMDD
+--          (20210405), fácil de leer y de calcular desde la fecha del anuncio.
 -- Un día calendario
 CREATE TABLE gold.dim_fecha (
   fecha_key      INTEGER  PRIMARY KEY,               -- AAAAMMDD
@@ -22,6 +35,8 @@ CREATE TABLE gold.dim_fecha (
   es_fin_semana  BOOLEAN  NOT NULL
 );
 
+-- Paso 2 · dim_ubicacion. SERIAL genera la clave 1, 2, 3… La clave natural es
+--          (estado, region_url) y no la región sola, porque hay nombres repetidos.
 -- Un sitio regional de Craigslist dentro de un estado
 -- (21 regiones tienen el mismo nombre en dos estados, ej. columbus GA/OH)
 CREATE TABLE gold.dim_ubicacion (
@@ -34,6 +49,7 @@ CREATE TABLE gold.dim_ubicacion (
   CONSTRAINT ck_estado CHECK (estado ~ '^[A-Z]{2}$')
 );
 
+-- Paso 3 · dim_vehiculo. Clave natural: fabricante + línea de modelo + año.
 -- Un vehículo genérico: fabricante + línea de modelo + año del modelo
 CREATE TABLE gold.dim_vehiculo (
   vehiculo_key   SERIAL   PRIMARY KEY,
@@ -43,6 +59,9 @@ CREATE TABLE gold.dim_vehiculo (
   CONSTRAINT uq_vehiculo UNIQUE (fabricante, linea_modelo, anio_modelo)
 );
 
+-- Paso 4 · dim_especificacion. Junta en una sola dimensión siete atributos chicos
+--          que no merecen una tabla propia. UNIQUE NULLS NOT DISTINCT trata dos
+--          cilindros NULL como iguales, para que la combinación no se repita.
 -- Combinación de características técnicas (dimensión "junk")
 CREATE TABLE gold.dim_especificacion (
   especificacion_key SERIAL PRIMARY KEY,
@@ -57,6 +76,8 @@ CREATE TABLE gold.dim_especificacion (
              (tipo, combustible, transmision, traccion, tamano, cilindros, color)
 );
 
+-- Paso 5 · dim_condicion. Los CHECK listan los únicos valores que trae el dataset
+--          más 'sin dato': si llega otro valor, la carga falla en lugar de aceptarlo.
 -- Estado físico y legal del vehículo
 CREATE TABLE gold.dim_condicion (
   condicion_key  SERIAL   PRIMARY KEY,

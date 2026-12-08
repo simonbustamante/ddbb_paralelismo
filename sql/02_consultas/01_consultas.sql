@@ -1,7 +1,13 @@
 -- =====================================================================
 -- Proyecto final · Hito 2 · CSSJ Data Group
--- 01_consultas.sql: cinco consultas analíticas sobre la capa gold de autos_cssj
+-- 01_consultas.sql: seis consultas analíticas sobre la capa gold de autos_cssj
 -- PostgreSQL 18 · ejecutar en DBeaver (conexión autos_cssj), una a la vez con Ctrl+Enter
+--
+-- Cada consulta empieza con su pregunta y sus técnicas, y cada CTE lleva un
+-- comentario "Paso N" que explica qué calcula:
+--   C1 marcas más caras por tipo        C4 depreciación por marca
+--   C2 condición y millaje              C5 tipos que concentran la oferta por región
+--   C3 un mismo modelo entre estados    C6 dónde comprar o vender cada tipo
 -- =====================================================================
 
 -- ---------------------------------------------------------------------

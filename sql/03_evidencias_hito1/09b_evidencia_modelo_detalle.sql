@@ -1,4 +1,7 @@
 -- Detalle: las 12 formas más frecuentes de escribir Silverado y Corvette (Chevrolet)
+-- Paso 1 · Contar anuncios por línea de modelo y texto original.
+-- Paso 2 · ROW_NUMBER() numera los textos de cada línea del más al menos frecuente.
+-- Paso 3 · Quedarse con los 12 primeros de cada línea.
 SELECT linea_modelo, modelo_anuncio, anuncios
 FROM (
   SELECT linea_modelo, modelo_anuncio, COUNT(*) AS anuncios,

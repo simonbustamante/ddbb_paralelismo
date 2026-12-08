@@ -1,4 +1,7 @@
 -- Evidencia de carga: SELECT COUNT(*) por tabla en las tres capas
+-- Paso único · Un COUNT(*) por tabla, unidos con UNION ALL en una sola tabla de
+--   resultados. La columna orden mantiene el orden bronze -> silver -> gold.
+--   Esperado: 426,880 · 383,097 · 43,783 · 32 · 426 · 19,610 · 15,694 · 45 · 383,097
 SELECT capa, tabla, filas FROM (
   SELECT 1 AS orden, 'bronze' AS capa, 'vehiculos_raw' AS tabla, COUNT(*) AS filas FROM bronze.vehiculos_raw
   UNION ALL SELECT 2, 'silver', 'publicaciones',      COUNT(*) FROM silver.publicaciones
