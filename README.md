@@ -64,7 +64,7 @@ Requisitos: Docker con Compose, Python 3.12, Java 17 (`sudo apt install openjdk-
 | 1. Modelo y carga | `scripts/cargar_postgres.sh`: bronze → silver → gold, vista materializada y fact particionada | conteos de cada tabla y restricciones PK, FK y CHECK |
 | 2. Consultas | C1 a C6 desde `sql/02_consultas/01_consultas.sql` | resultados idénticos a `resultados/postgres/` |
 | 3. Optimización y partición | `EXPLAIN (ANALYZE, BUFFERS)` antes y después de C3 y C1 (mediana de 3); consulta de Texas con y sin partición | mismas filas antes y después |
-| 4. Spark y DuckDB | el CSV completo con PySpark: limpieza R1 a R5, joins, ventanas, plan de C6, comparación de tiempos con DuckDB | 14 cifras de silver y C6, C2, C4 iguales a PostgreSQL |
+| 4. Spark y DuckDB | Spark rehace bronze, silver y gold en Parquet desde el CSV (sin PostgreSQL), calcula C6, C2 y C4 sobre gold y muestra el plan de C6; DuckDB compara tiempos con Spark | DuckDB se conecta a PostgreSQL y compara con Spark: 14 cifras de silver, filas de las 8 tablas, contenido de gold y C6, C2, C4 (0 diferencias) |
 | 5. Hallazgos | 6 gráficos en `graficos/` | |
 
 ### Solo la base de datos

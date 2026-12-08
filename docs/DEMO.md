@@ -69,19 +69,20 @@ La presentación es el guion. Cada integrante presenta **un solo bloque seguido*
 | 15 | Paso 7 · Partición por estado | José | 0:50 | DBeaver | **bloques 6 y 7** (Texas) | solo `fact_publicacion_estado_tx`, `Buffers: shared hit=217`, unos 5 ms; original unos 45 ms |
 | 16 | Paso 7 · Cuántos nodos y qué pasa si se caen (teórica, con evidencia del Lab 3) | José | 1:00 | | | → **Siguiente: Edgar** |
 | 17 | Parte 4 · Edgar | Edgar | 0:10 | | | |
-| 18 | Paso 8 · PySpark | Edgar | 0:50 | VS Code | sección 4 → primera celda de código → **Execute Cell and Below** (unos 2 min; incluye la sección 5). En Jupyter: Run → Run Selected Cell and All Below | `Filas: 426,880`; 14 cifras con `igual = True`; `filas distintas: 0` |
-| 19 | Paso 8 · Plan de C6 | Edgar | 0:40 | VS Code | salida de la celda 4.4 | `BroadcastHashJoin`, `Exchange`, `AQEShuffleRead`, `Window` |
-| 20 | Paso 9 · DuckDB | Edgar | 0:30 | VS Code | última tabla de la celda 4.5 | DuckDB más rápido en todas las etapas |
-| 21 | Paso 10 · Qué mueve el precio | Edgar | 0:40 | VS Code | sección 5: G1 y G2 (también en `graficos/`) | "good" 29,990 → 5,200 USD; Mazda 11.5 % por año, Ram 5.9 % |
-| 22 | Paso 10 · Dónde comprar y vender | Edgar | 0:40 | VS Code | sección 5: G3 y G4 | estado más barato y más caro de cada tipo |
-| 23 | Recomendaciones | Edgar | 0:30 | | | |
-| 24 | Preguntas | todos | 5:00 | | | |
+| 18 | Paso 8 · Spark rehace la arquitectura medallion | Edgar | 0:40 | VS Code | sección 4 → primera celda de código → **Execute Cell and Below** (unos 2 min; incluye verificación, tiempos y gráficos). En Jupyter: Run → Run Selected Cell and All Below | `Gold escrito`: 32 · 426 · 19,610 · 15,694 · 45 · fact 383,097 |
+| 19 | Paso 8 · Plan de C6 | Edgar | 0:30 | VS Code | salida de la celda 4.5 | `BroadcastHashJoin` (×3 con las dimensiones), `Exchange`, `AQEShuffleRead`, `Window` |
+| 20 | Paso 9 · DuckDB verifica Spark contra PostgreSQL | Edgar | 0:40 | VS Code | tablas de la celda 4.6 (6.1 a 6.4) | `14 de 14 cifras iguales`; filas iguales en las 8 tablas; `solo en PostgreSQL 0 · solo en Spark 0` en gold y en C6, C2, C4 |
+| 21 | Paso 9 · Spark contra DuckDB (tiempos) | Edgar | 0:30 | VS Code | última tabla de la celda 4.7 | DuckDB más rápido en todas las etapas |
+| 22 | Paso 10 · Qué mueve el precio | Edgar | 0:30 | VS Code | sección 5: G1 y G2 (también en `graficos/`) | "good" 29,990 → 5,200 USD; Mazda 11.5 % por año, Ram 5.9 % |
+| 23 | Paso 10 · Dónde comprar y vender | Edgar | 0:30 | VS Code | sección 5: G3 y G4 | estado más barato y más caro de cada tipo |
+| 24 | Recomendaciones | Edgar | 0:30 | | | |
+| 25 | Preguntas | todos | 5:00 | | | |
 
-Total sin preguntas: 15:00 · **Simón** 1 a 6 (3:50) → **Celina** 7 a 11 (3:20) → **José** 12 a 16 (3:50) → **Edgar** 17 a 23 (4:00).
+Total sin preguntas: 15:00 · **Simón** 1 a 6 (3:50) → **Celina** 7 a 11 (3:20) → **José** 12 a 16 (3:50) → **Edgar** 17 a 24 (4:00).
 
 **Si la carga del paso 2 no terminó al llegar al paso 4:** seguir hablando y ejecutar los bloques cuando la terminal diga `Listo.` (entre el paso 2 y el 4 hay unos 3:20 de diapositivas y la carga tarda unos 3 minutos).
 
-**Mientras Spark corre en el paso 8:** las celdas que todavía no se ejecutaron conservan las salidas del ensayo, así que el plan (4.4) y los tiempos (4.5) se pueden mostrar aunque Spark no haya llegado ahí.
+**Mientras Spark corre en el paso 8:** las celdas que todavía no se ejecutaron conservan las salidas del ensayo, así que el plan (4.5), la verificación (4.6) y los tiempos (4.7) se pueden mostrar aunque Spark no haya llegado ahí.
 
 ## Plan B
 
