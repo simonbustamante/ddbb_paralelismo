@@ -64,10 +64,10 @@ La presentación es el guion. Cada integrante presenta **un solo bloque seguido*
 | 10 | Mientras carga · Modelo estrella | Celina | 0:50 | | | |
 | 11 | Paso 4 · Verificar la carga | Celina | 0:50 | DBeaver | esperar `Listo.` en la terminal · **bloques 1 y 2** (Ctrl+Enter) | 426,880 · 383,097 · 43,783 · 383,097; R3 con 42,062 → **Siguiente: José** |
 | 12 | Parte 3 · José | José | 0:10 | | | |
-| 13 | Paso 5 · Consultas C1 a C6 | José | 1:00 | DBeaver | **bloque 3** (C6) | 21 filas; sedán: comprar en Iowa 12,995, vender en West Virginia 24,590 |
-| 14 | Paso 6 · Optimización | José | 1:10 | DBeaver | **bloques 4 y 5** (C1 antes y después) | `Sort Method: external merge Disk: 7776kB`, unos 600 ms → `Seq Scan on mv_precio_tipo_marca`, menos de 1 ms |
+| 13 | Paso 5 · Consultas C1 a C6 | José | 0:50 | DBeaver | **bloque 3** (C6) | 21 filas; sedán: comprar en Iowa 12,995, vender en West Virginia 24,590 |
+| 14 | Paso 6 · Optimización | José | 1:00 | DBeaver | **bloques 4 y 5** (C1 antes y después) | `Sort Method: external merge Disk: 7776kB`, unos 600 ms → `Seq Scan on mv_precio_tipo_marca`, menos de 1 ms |
 | 15 | Paso 7 · Partición por estado | José | 0:50 | DBeaver | **bloques 6 y 7** (Texas) | solo `fact_publicacion_estado_tx`, `Buffers: shared hit=217`, unos 5 ms; original unos 45 ms |
-| 16 | Paso 7 · Réplicas y caída de un nodo | José | 0:40 | | | → **Siguiente: Edgar** |
+| 16 | Paso 7 · Cuántos nodos y qué pasa si se caen (teórica, con evidencia del Lab 3) | José | 1:00 | | | → **Siguiente: Edgar** |
 | 17 | Parte 4 · Edgar | Edgar | 0:10 | | | |
 | 18 | Paso 8 · PySpark | Edgar | 0:50 | VS Code | sección 4 → primera celda de código → **Execute Cell and Below** (unos 2 min; incluye la sección 5). En Jupyter: Run → Run Selected Cell and All Below | `Filas: 426,880`; 14 cifras con `igual = True`; `filas distintas: 0` |
 | 19 | Paso 8 · Plan de C6 | Edgar | 0:40 | VS Code | salida de la celda 4.4 | `BroadcastHashJoin`, `Exchange`, `AQEShuffleRead`, `Window` |
