@@ -32,8 +32,8 @@ sql/02_consultas/           Módulos 2 y 3
   03_particion_estado.sql     copia de la fact particionada por estado (PARTITION BY LIST)
 sql/03_evidencias_hito1/    conteos y evidencias de calidad del Hito 1
 notebooks/
-  proyecto_completo.ipynb     todo el proyecto de principio a fin: carga, C1-C6, optimización,
-                              partición, PySpark, plan de C6, DuckDB y gráficos
+  spark_duckdb.ipynb          Módulo 4: Spark rehace bronze, silver y gold desde el CSV; plan de C6;
+                              DuckDB verifica contra PostgreSQL y compara tiempos; gráficos
 resultados/postgres/        resultados de C1 a C6 en PostgreSQL (referencia)
 resultados/spark/           resultados de Spark (iguales a PostgreSQL) y tiempos Spark vs DuckDB
 graficos/                   6 gráficos PNG
@@ -44,36 +44,20 @@ Para la presentación hay un guion paso a paso de la demo en [docs/DEMO.md](docs
 
 ## Cómo reproducir
 
-Requisitos: Docker con Compose, Python 3.12, Java 17 (`sudo apt install openjdk-17-jre-headless`), unos 4 GB libres en disco y 8 GB de RAM.
+Requisitos: Docker con Compose, Python 3.12, Java 17 (`sudo apt install openjdk-17-jre-headless`), unos 4 GB libres en disco, 8 GB de RAM e internet la primera vez (DuckDB descarga su extensión `postgres`).
 
-1. **Datos:** descargar el dataset y dejarlo en `data/vehicles.csv` ([data/README.md](data/README.md)).
-2. **Entorno de Python:**
-   ```bash
-   python3 -m venv .venv && source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
-3. **Todo el proyecto en un notebook:** abrir `notebooks/proyecto_completo.ipynb` y ejecutar todas las celdas, o desde la terminal:
-   ```bash
-   cd notebooks
-   jupyter nbconvert --to notebook --execute --inplace proyecto_completo.ipynb
-   ```
-   El notebook enciende PostgreSQL 18 con `docker compose`, carga la base si está vacía y sigue las secciones del enunciado. Tarda unos 3 minutos con la base cargada y unos 6 si la carga desde cero. Para recrear la base aunque ya tenga datos: `RECARGAR=1 jupyter nbconvert ...` (o `RECARGAR = True` en la primera celda).
+### 1. Datos
 
-| Sección del notebook | Qué hace | Verificación |
-|---|---|---|
-| 1. Modelo y carga | `scripts/cargar_postgres.sh`: bronze → silver → gold, vista materializada y fact particionada | conteos de cada tabla y restricciones PK, FK y CHECK |
-| 2. Consultas | C1 a C6 desde `sql/02_consultas/01_consultas.sql` | resultados idénticos a `resultados/postgres/` |
-| 3. Optimización y partición | `EXPLAIN (ANALYZE, BUFFERS)` antes y después de C3 y C1 (mediana de 3); consulta de Texas con y sin partición | mismas filas antes y después |
-| 4. Spark y DuckDB | Spark rehace bronze, silver y gold en Parquet desde el CSV (sin PostgreSQL), calcula C6, C2 y C4 sobre gold y muestra el plan de C6; DuckDB compara tiempos con Spark | DuckDB se conecta a PostgreSQL y compara con Spark: 14 cifras de silver, filas de las 8 tablas, contenido de gold y C6, C2, C4 (0 diferencias) |
-| 5. Hallazgos | 6 gráficos en `graficos/` | |
+Descargar el dataset y dejarlo en `data/vehicles.csv` ([data/README.md](data/README.md)).
 
-### Solo la base de datos
+### 2. PostgreSQL: modelo, carga y consultas (Módulos 1 a 3)
 
 ```bash
-./scripts/cargar_postgres.sh
+docker compose up -d                 # PostgreSQL 18 en el puerto 5432
+./scripts/cargar_postgres.sh         # bronze -> silver -> gold, vista materializada y fact particionada (≈ 3 min)
 ```
 
-Enciende PostgreSQL 18 y ejecuta en orden los scripts de `sql/01_carga/`. Después crea la vista materializada y la fact particionada del Hito 2 y muestra los conteos. Si la base ya tiene datos, se detiene (para recrearla: `FORZAR=1 ./scripts/cargar_postgres.sh`). Resultado esperado:
+El script ejecuta en orden los scripts de `sql/01_carga/`, crea los objetos del Hito 2 y muestra los conteos. Si la base ya tiene datos, se detiene (para recrearla: `FORZAR=1 ./scripts/cargar_postgres.sh`). Resultado esperado:
 
 | Tabla | Filas |
 |---|---|
@@ -84,7 +68,34 @@ Enciende PostgreSQL 18 y ejecuta en orden los scripts de `sql/01_carga/`. Despu�
 | gold.mv_precio_tipo_marca | 352 |
 | gold.fact_publicacion_estado (51 particiones) | 383,097 |
 
-Conexión para DBeaver o psql: `localhost:5432`, base `autos_cssj`, usuario `estudiante`, contraseña `uip2026` (credenciales de laboratorio, solo para uso local). Para apagar sin perder datos: `docker compose stop`.
+Después, en DBeaver o psql (conexión `localhost:5432`, base `autos_cssj`, usuario `estudiante`, contraseña `uip2026`; credenciales de laboratorio, solo para uso local):
+
+- `sql/02_consultas/01_consultas.sql`: las consultas C1 a C6.
+- `sql/02_consultas/02_optimizacion.sql`: C3 y C1 antes y después, con `EXPLAIN (ANALYZE, BUFFERS)`.
+- `sql/02_consultas/03_particion_estado.sql`: la partición por estado y el *partition pruning*.
+- `sql/demo_dbeaver.sql`: los 7 bloques que se muestran en la demo.
+
+### 3. Spark y DuckDB (Módulo 4) y gráficos
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace spark_duckdb.ipynb      # ≈ 2 min
+```
+
+El notebook no carga ni modifica PostgreSQL: Spark parte del CSV y la base solo se lee para verificar.
+
+| Sección del notebook | Qué hace |
+|---|---|
+| 1 a 3. Bronze, silver y gold | Spark rehace la arquitectura medallion en Parquet (`data/parquet/`): limpieza R1 a R5, ventanas por VIN, 5 dimensiones y la fact con 5 joins |
+| 4. Consultas | C6, C2 y C4 sobre gold, con joins, `rollup`, `regr_slope` y ventanas |
+| 5. Plan de C6 | `explain('formatted')` y su interpretación |
+| 6. Verificación | DuckDB se conecta a PostgreSQL y compara con Spark: 14 cifras de silver, filas de las 8 tablas, contenido de gold y C6, C2, C4 (0 diferencias) |
+| 7. Tiempos | Las mismas etapas en DuckDB contra Spark |
+| 8. Hallazgos | 6 gráficos en `graficos/` |
+
+Para apagar la base sin perder datos: `docker compose stop`.
 
 ## Resultados principales
 
