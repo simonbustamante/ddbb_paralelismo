@@ -1,6 +1,6 @@
 # Guion de la demo
 
-La presentación es la demo: las diapositivas explican el alto nivel y, en cada paso, una barra **"▶ Ahora en …"** indica a qué herramienta pasar (terminal, DBeaver o VS Code), qué ejecutar y qué debe verse. Este guion sigue el mismo orden, diapositiva por diapositiva.
+La presentación es la demo: las diapositivas explican el alto nivel y, en cada paso, una barra **"▶ Ahora en …"** indica a qué herramienta pasar (terminal, DBeaver o VS Code), qué ejecutar y el resultado esperado. Este guion sigue el mismo orden, diapositiva por diapositiva.
 
 Todo está en la carpeta `PROYECTO FINAL`:
 
@@ -50,7 +50,7 @@ PROYECTO FINAL/
 
 La presentación es el guion. Cada integrante presenta **un solo bloque seguido** que empieza con la portada de su parte y termina con el aviso **"Siguiente: …"**. Las diapositivas muestran el alto nivel; cuando aparece la barra oscura **"▶ Ahora en …"**, se pasa a esa herramienta, se ejecuta lo indicado y se vuelve a la presentación. Las notas del orador de cada diapositiva dicen qué decir (DECIR), qué hacer (HACER) y cómo seguir (LUEGO).
 
-| # | Diapositiva | Quién | Tiempo | ▶ Ahora en | Qué ejecutar | Qué debe verse |
+| # | Diapositiva | Quién | Tiempo | ▶ Ahora en | Qué ejecutar | Resultado |
 |---|---|---|---|---|---|---|
 | 1 | Portada | Simón | 0:20 | | | |
 | 2 | Contexto · El dataset | Simón | 1:00 | | | Fuente, qué es una fila, tamaño, período y la pregunta |
