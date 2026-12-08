@@ -51,7 +51,7 @@ WITH modelos_top AS (
 ), comparado AS (
   SELECT *,
          SUM(precio_prom * anuncios) OVER w / SUM(anuncios) OVER w        AS prom_nacional,
-         RANK() OVER (PARTITION BY modelo ORDER BY precio_prom)           AS puesto_barato,
+         RANK() OVER (PARTITION BY modelo ORDER BY precio_prom ASC)       AS puesto_barato,
          RANK() OVER (PARTITION BY modelo ORDER BY precio_prom DESC)      AS puesto_caro
   FROM por_estado
   WINDOW w AS (PARTITION BY modelo)
@@ -104,7 +104,7 @@ WITH modelos_top AS (
 ), comparado AS (
   SELECT *,
          SUM(precio_prom * anuncios) OVER w / SUM(anuncios) OVER w        AS prom_nacional,
-         RANK() OVER (PARTITION BY modelo ORDER BY precio_prom)           AS puesto_barato,
+         RANK() OVER (PARTITION BY modelo ORDER BY precio_prom ASC)       AS puesto_barato,
          RANK() OVER (PARTITION BY modelo ORDER BY precio_prom DESC)      AS puesto_caro
   FROM por_estado
   WINDOW w AS (PARTITION BY modelo)

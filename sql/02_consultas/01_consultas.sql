@@ -105,7 +105,7 @@ WITH modelos_top AS (
 ), comparado AS (
   SELECT *,
          SUM(precio_prom * anuncios) OVER w / SUM(anuncios) OVER w        AS prom_nacional,
-         RANK() OVER (PARTITION BY modelo ORDER BY precio_prom)           AS puesto_barato,
+         RANK() OVER (PARTITION BY modelo ORDER BY precio_prom ASC)       AS puesto_barato,
          RANK() OVER (PARTITION BY modelo ORDER BY precio_prom DESC)      AS puesto_caro
   FROM por_estado
   WINDOW w AS (PARTITION BY modelo)
@@ -236,7 +236,7 @@ WITH base AS (
 --          del más barato al más caro y al revés, y cuenta cuántos estados entran por tipo.
 ), ranking AS (
   SELECT p.*, n.mediana_nac,
-         RANK() OVER (PARTITION BY p.tipo ORDER BY p.mediana)      AS puesto_barato,
+         RANK() OVER (PARTITION BY p.tipo ORDER BY p.mediana ASC)  AS puesto_barato,
          RANK() OVER (PARTITION BY p.tipo ORDER BY p.mediana DESC) AS puesto_caro,
          COUNT(*) OVER (PARTITION BY p.tipo)                        AS estados_comparados
   FROM por_estado p

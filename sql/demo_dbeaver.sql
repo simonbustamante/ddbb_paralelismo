@@ -56,7 +56,7 @@ WITH base AS (
 --          del más barato al más caro y al revés, y cuenta cuántos estados entran por tipo.
 ), ranking AS (
   SELECT p.*, n.mediana_nac,
-         RANK() OVER (PARTITION BY p.tipo ORDER BY p.mediana)      AS puesto_barato,
+         RANK() OVER (PARTITION BY p.tipo ORDER BY p.mediana ASC)  AS puesto_barato,
          RANK() OVER (PARTITION BY p.tipo ORDER BY p.mediana DESC) AS puesto_caro,
          COUNT(*) OVER (PARTITION BY p.tipo)                        AS estados_comparados
   FROM por_estado p
