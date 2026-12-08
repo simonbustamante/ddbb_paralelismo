@@ -61,7 +61,7 @@ La presentación es el guion. Cada integrante presenta **un solo bloque seguido*
 | 7 | Parte 2 · Celina | Celina | 0:10 | | | |
 | 8 | Paso 3 · Conectar DBeaver | Celina | 0:30 | DBeaver | conectar `autos_cssj` · File → Open File → `sql/demo_dbeaver.sql` | esquemas bronze, silver y gold |
 | 9 | Mientras carga · Qué hace cada capa | Celina | 1:00 | | | |
-| 10 | Mientras carga · Modelo estrella | Celina | 0:50 | DBeaver (opcional) | gold → clic derecho → View Diagram | la fact y sus 5 dimensiones |
+| 10 | Mientras carga · Modelo estrella | Celina | 0:50 | | | |
 | 11 | Paso 4 · Verificar la carga | Celina | 0:50 | DBeaver | esperar `Listo.` en la terminal · **bloques 1 y 2** (Ctrl+Enter) | 426,880 · 383,097 · 43,783 · 383,097; R3 con 42,062 → **Siguiente: José** |
 | 12 | Parte 3 · José | José | 0:10 | | | |
 | 13 | Paso 5 · Consultas C1 a C6 | José | 1:00 | DBeaver | **bloque 3** (C6) | 21 filas; sedán: comprar IA 12,995, vender WV 24,590 |
