@@ -53,15 +53,15 @@ La presentación es el guion. Cada integrante presenta **un solo bloque seguido*
 | # | Diapositiva | Quién | Tiempo | ▶ Ahora en | Qué ejecutar | Resultado |
 |---|---|---|---|---|---|---|
 | 1 | Portada | Simón | 0:20 | | | |
-| 2 | Contexto · El dataset | Simón | 1:00 | | | Fuente, qué es una fila, tamaño, período y la pregunta |
-| 3 | Construimos el proyecto en vivo, en 4 partes | Simón | 0:40 | | | |
+| 2 | Contexto · El dataset | Simón | 0:50 | | | Fuente, qué es una fila, tamaño, período y la pregunta |
+| 3 | Construimos el proyecto en vivo, en 4 partes | Simón | 0:30 | | | |
 | 4 | Paso 1 · Levantar el contenedor | Simón | 0:40 | Terminal | `cd autos_cssj` · `docker compose up -d` · `docker compose ps` | `autos_cssj-postgres-1 running`, `0.0.0.0:5432->5432/tcp` |
-| 5 | Paso 2 · Cargar las tres capas | Simón | 0:40 | Terminal | `FORZAR=1 ./scripts/cargar_postgres.sh` (dejarlo corriendo, unos 3 min) | `== 2. Bronze` … al final, conteos y `Listo.` → **Siguiente: Celina** |
-| 6 | Parte 2 · Celina | Celina | 0:10 | | | |
-| 7 | Mientras carga · Cómo viene el CSV crudo | Celina | 0:50 | | | Un anuncio real y los problemas: 32,895 con precio 0, 40.8 % sin condición, 37.7 % sin VIN, 166,557 con VIN repetido |
+| 5 | Paso 2 · Cargar las tres capas | Simón | 0:40 | Terminal | `FORZAR=1 ./scripts/cargar_postgres.sh` (dejarlo corriendo, unos 3 min) | `== 2. Bronze` … al final, conteos y `Listo.` |
+| 6 | Mientras carga · Cómo viene el CSV crudo | Simón | 0:50 | | | Un anuncio real y los problemas: 32,895 con precio 0, 40.8 % sin condición, 37.7 % sin VIN, 166,557 con VIN repetido → **Siguiente: Celina** |
+| 7 | Parte 2 · Celina | Celina | 0:10 | | | |
 | 8 | Paso 3 · Conectar DBeaver | Celina | 0:30 | DBeaver | conectar `autos_cssj` · File → Open File → `sql/demo_dbeaver.sql` | esquemas bronze, silver y gold |
-| 9 | Mientras carga · Qué hace cada capa | Celina | 0:50 | | | |
-| 10 | Mientras carga · Modelo estrella | Celina | 0:40 | DBeaver (opcional) | gold → clic derecho → View Diagram | la fact y sus 5 dimensiones |
+| 9 | Mientras carga · Qué hace cada capa | Celina | 1:00 | | | |
+| 10 | Mientras carga · Modelo estrella | Celina | 0:50 | DBeaver (opcional) | gold → clic derecho → View Diagram | la fact y sus 5 dimensiones |
 | 11 | Paso 4 · Verificar la carga | Celina | 0:50 | DBeaver | esperar `Listo.` en la terminal · **bloques 1 y 2** (Ctrl+Enter) | 426,880 · 383,097 · 43,783 · 383,097; R3 con 42,062 → **Siguiente: José** |
 | 12 | Parte 3 · José | José | 0:10 | | | |
 | 13 | Paso 5 · Consultas C1 a C6 | José | 1:00 | DBeaver | **bloque 3** (C6) | 21 filas; sedán: comprar IA 12,995, vender WV 24,590 |
@@ -77,9 +77,9 @@ La presentación es el guion. Cada integrante presenta **un solo bloque seguido*
 | 23 | Recomendaciones | Edgar | 0:30 | | | |
 | 24 | Preguntas | todos | 5:00 | | | |
 
-Total sin preguntas: 15:00 · **Simón** 1 a 5 (3:20) → **Celina** 6 a 11 (3:50) → **José** 12 a 16 (3:50) → **Edgar** 17 a 23 (4:00).
+Total sin preguntas: 15:00 · **Simón** 1 a 6 (3:50) → **Celina** 7 a 11 (3:20) → **José** 12 a 16 (3:50) → **Edgar** 17 a 23 (4:00).
 
-**Si la carga del paso 2 no terminó al llegar al paso 4:** seguir hablando y ejecutar los bloques cuando la terminal diga `Listo.` (entre el paso 2 y el 4 hay unos 3:00 de diapositivas y la carga tarda unos 3 minutos).
+**Si la carga del paso 2 no terminó al llegar al paso 4:** seguir hablando y ejecutar los bloques cuando la terminal diga `Listo.` (entre el paso 2 y el 4 hay unos 3:20 de diapositivas y la carga tarda unos 3 minutos).
 
 **Mientras Spark corre en el paso 8:** las celdas que todavía no se ejecutaron conservan las salidas del ensayo, así que el plan (4.4) y los tiempos (4.5) se pueden mostrar aunque Spark no haya llegado ahí.
 
