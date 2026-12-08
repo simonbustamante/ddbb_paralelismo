@@ -87,7 +87,7 @@ Total sin preguntas: 15:00 · **Simón** 1 a 6 (3:50) → **Celina** 7 a 11 (3:2
 
 - **Docker no arranca o la carga falla:** el notebook guardado del ensayo tiene las salidas de las secciones 1 a 3 (conteos, C1 a C6, planes y partición).
 - **Spark falla:** mostrar las salidas guardadas de la sección 4.
-- **Falla el equipo o el proyector:** el informe en PDF (`informe/` o `autos_cssj/docs/`) tiene todas las cifras.
+- **Falla el equipo o el proyector:** el informe en PDF (`PROYECTO FINAL/informe/`) tiene todas las cifras.
 
 ## Al terminar
 

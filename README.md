@@ -37,7 +37,7 @@ notebooks/
 resultados/postgres/        resultados de C1 a C6 en PostgreSQL (referencia)
 resultados/spark/           resultados de Spark (iguales a PostgreSQL) y tiempos Spark vs DuckDB
 graficos/                   6 gráficos PNG
-docs/                       informe (PDF) y presentación
+docs/DEMO.md                guion de la demo (el informe y la presentación se entregan aparte)
 ```
 
 Para la presentación hay un guion paso a paso de la demo en [docs/DEMO.md](docs/DEMO.md).
