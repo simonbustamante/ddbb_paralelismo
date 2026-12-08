@@ -1,7 +1,7 @@
 etapa,spark_s,duckdb_s,spark_vs_duckdb
-Leer el CSV completo y escribirlo en Parquet,22.9,10.51,2.2
-Limpiar a silver y escribir Parquet,14.3,1.29,11.1
-Construir gold (5 dimensiones y la fact),9.8,1.09,9.0
-C6 comprar o vender por tipo y estado,1.88,0.02,94.0
-C2 condición y millaje (ROLLUP),1.16,0.03,38.7
-C4 depreciación por marca (regr_slope),0.83,0.02,41.5
+Leer el CSV completo y escribirlo en Parquet,24.1,8.92,2.7
+Limpiar a silver y escribir Parquet,10.6,1.39,7.6
+Construir gold (5 dimensiones y la fact),7.3,1.39,5.3
+C6 comprar o vender por tipo y estado,1.47,0.04,36.8
+C2 condición y millaje (ROLLUP),0.94,0.04,23.5
+C4 depreciación por marca (regr_slope),0.75,0.03,25.0
