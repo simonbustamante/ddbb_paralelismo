@@ -60,7 +60,7 @@ La presentación es el guion. Cada integrante presenta **un solo bloque seguido*
 | 6 | Mientras carga · Cómo viene el CSV crudo | Simón | 0:50 | | | Un anuncio real y los problemas: 32,895 con precio 0, 40.8 % sin condición, 37.7 % sin VIN, 166,557 con VIN repetido → **Siguiente: Celina** |
 | 7 | Parte 2 · Celina | Celina | 0:10 | | | |
 | 8 | Paso 3 · Conectar DBeaver | Celina | 0:30 | DBeaver | conectar `autos_cssj` · File → Open File → `sql/demo_dbeaver.sql` | esquemas bronze, silver y gold |
-| 9 | Mientras carga · Qué hace cada capa | Celina | 1:00 | | | |
+| 9 | Mientras carga · Arquitectura medallion y reglas de calidad | Celina | 1:00 | | | |
 | 10 | Mientras carga · Modelo estrella | Celina | 0:50 | | | |
 | 11 | Paso 4 · Verificar la carga | Celina | 0:50 | DBeaver | esperar `Listo.` en la terminal · **bloques 1 y 2** (Ctrl+Enter) | 426,880 · 383,097 · 43,783 · 383,097; R3 con 42,062 → **Siguiente: José** |
 | 12 | Parte 3 · José | José | 0:10 | | | |
