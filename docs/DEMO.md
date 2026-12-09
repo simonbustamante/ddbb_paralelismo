@@ -9,6 +9,7 @@ PROYECTO FINAL/
   autos_cssj/                  repositorio: se trabaja desde aquí
     docker-compose.yml         PostgreSQL 18 en el puerto 5432
     scripts/cargar_postgres.sh carga bronze -> silver -> gold
+    scripts/exportar_resultados.sh  guarda C1-C6 en resultados/postgres/
     sql/01_carga/              scripts de las tres capas
     sql/02_consultas/          C1-C6, optimización, partición
     sql/demo_dbeaver.sql       los 7 bloques que se ejecutan en DBeaver
@@ -56,7 +57,7 @@ La presentación es el guion. Cada integrante presenta **un solo bloque seguido*
 | 2 | Contexto · El dataset | Simón | 0:50 | | | Fuente, qué es una fila, tamaño, período y la pregunta |
 | 3 | Construimos el proyecto en vivo, en 4 partes | Simón | 0:30 | | | |
 | 4 | Paso 1 · Levantar el contenedor | Simón | 0:40 | Terminal | `cd autos_cssj` · `docker compose up -d` · `docker compose ps` | `autos_cssj-postgres-1 running`, `0.0.0.0:5432->5432/tcp` |
-| 5 | Paso 2 · Cargar todo con un solo script | Simón | 0:40 | Terminal | `FORZAR=1 ./scripts/cargar_postgres.sh` (dejarlo corriendo, unos 3 min) | `== 2. Bronze` … al final, conteos y `Listo.` |
+| 5 | Paso 2 · Cargar todo con un solo script | Simón | 0:40 | Terminal | `FORZAR=1 ./scripts/cargar_postgres.sh && ./scripts/exportar_resultados.sh` (dejarlo corriendo, unos 3 min) | `== 2. Bronze` … al final, conteos y `Listo.` |
 | 6 | Mientras carga · Cómo viene el CSV crudo | Simón | 0:50 | | | Un anuncio real y los problemas: 32,895 con precio 0, 40.8 % sin condición, 37.7 % sin VIN, 166,557 con VIN repetido → **Siguiente: Celina** |
 | 7 | Parte 2 · Celina | Celina | 0:10 | | | |
 | 8 | Paso 3 · Conectar DBeaver | Celina | 0:30 | DBeaver | conectar `autos_cssj` · File → Open File → `sql/demo_dbeaver.sql` | esquemas bronze, silver y gold |

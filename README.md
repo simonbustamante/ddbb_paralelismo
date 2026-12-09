@@ -20,6 +20,7 @@ docker-compose.yml          PostgreSQL 18 (puerto 5432)
 requirements.txt            entorno de Python (PySpark, DuckDB, pandas, matplotlib, Jupyter)
 data/                       aquí va vehicles.csv (no se sube; ver data/README.md)
 scripts/cargar_postgres.sh  carga completa bronze -> silver -> gold en un paso
+scripts/exportar_resultados.sh  guarda C1 a C6 de PostgreSQL en resultados/postgres/*.csv
 sql/01_carga/               Módulos 1 y 2: creación y carga del modelo
   01_crear_bronze.sql         copia cruda del CSV, todo TEXT
   03_silver_limpieza.sql      reglas R1 a R5, tipado, VIN, línea de modelo, ventanas por VIN
